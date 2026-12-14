@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#14453d" />
+  <title>مِيزان | تطبيق العقود والمواريث الذكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f6f5;
+      --card: #ffffff;
+      --primary: #14453d;
+      --primary-light: #1e6257;
+      --accent: #b88b3a;
+      --text: #1b242b;
+      --muted: #5c6a75;
+      --border: #dde5e2;
+      --ok-bg: #eefaf2;
+      --ok-border: #2e9e5b;
+      --warn-bg: #fff9eb;
+      --warn-border: #d99b16;
+      --err-bg: #fef0f0;
+      --err-border: #d63b3b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #0d2e29 100%);
+      color: #fff;
+      padding: 22px 16px 28px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.4rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    header p {
+      font-size: 0.88rem;
+      color: #d8e7e4;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: 0 4px 16px rgba(15, 35, 30, 0.05);
+    }
+
+    .key-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .key-row label {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--primary);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c9d4d0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fcfdfd;
+      color: var(--text);
+    }
+
+    .key-row input {
+      flex: 1 1 200px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(20, 69, 61, 0.12);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tab-btn {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: #edf4f2;
+      color: var(--primary);
+      border: 1px solid #c6dbd5;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    textarea {
+      min-height: 190px;
+      resize: vertical;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #2c3a44;
+    }
+
+    .btn-main {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-main:hover:not(:disabled) {
+      background: var(--primary-light);
+    }
+
+    .btn-main:disabled {
+      opacity: 0.6;
+    }
+
+    .btn-small {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid #cad4d0;
+      background: #f1f5f4;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .result-box {
+      margin-top: 16px;
+      background: #fafcfb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .box {
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-right: 4px solid transparent;
+    }
+
+    .box h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .box ul {
+      padding-right: 18px;
+    }
+
+    .box li {
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+
+    .b-score {
+      background: #eef3f8;
+      border-right-color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 1rem;
+    }
+
+    .b-ok { background: var(--ok-bg); border-right-color: var(--ok-border); }
+    .b-warn { background: var(--warn-bg); border-right-color: var(--warn-border); }
+    .b-err { background: var(--err-bg); border-right-color: var(--err-border); }
+    .b-draft {
+      background: #fff;
+      border: 1px solid #d7e0dd;
+      border-right: 4px solid var(--accent);
+      white-space: pre-line;
+      font-size: 0.88rem;
+    }
+
+    .status {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .note {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo">م</div>
+        <div>
+          <h1>مِيزان — التطبيق الذكي للعقود والمواريث</h1>
+          <p>تدقيق عقود البيع والإيجار وحساب الأنصبة الشرعية وصياغة محاضر القسمة الرضائية</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- مفتاح API -->
+    <div class="card">
+      <div class="key-row">
+        <label for="apiKey">مفتاح Gemini API:</label>
+        <input type="password" id="apiKey" placeholder="الصق مفتاح AIza... هنا" />
+        <button type="button" class="btn-small" id="saveKey">حفظ</button>
+      </div>
+      <div class="status" id="keyStatus">يُحفظ على جهازك فقط لتشغيل التحليل الشرعي والقانوني الذكي.</div>
+    </div>
+
+    <!-- التبويبات الرئيسية -->
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="contractsTab">1. مدقق العقود</button>
+      <button type="button" class="tab-btn" data-tab="inheritanceTab">2. المواريث والتركات</button>
+    </div>
+
+    <!-- القسم الأول: مدقق العقود -->
+    <section id="contractsTab" class="tab-content active">
+      <div class="card">
+        <div class="section-title">
+          <span>نص عقد البيع أو الإيجار</span>
+          <div class="chip-row">
+            <button type="button" class="chip" id="demoRent">نموذج إيجار</button>
+            <button type="button" class="chip" id="demoSale">نموذج بيع</button>
+          </div>
+        </div>
+        <textarea id="contractText" placeholder="الصق أو اكتب نص عقد البيع أو الإيجار هنا..."></textarea>
+        <button type="button" class="btn-main" id="checkContractBtn">فحص العقد شرعياً وقانونياً</button>
+        <div class="status" id="contractStatus">جاهز لفحص العقود.</div>
+
+        <div class="result-box" id="contractResult">
+          <p style="color:var(--muted);font-size:0.88rem;text-align:center;">
+            سيظهر هنا تقرير نسبة السلامة، البنود السليمة، التنبيهات، المخالفات، والصياغة البديلة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الثاني: المواريث والتركات -->
+    <section id="inheritanceTab" class="tab-content">
+      <div class="card">
+        <div class="section-title">
+          <span>بيانات التركة والورثة</span>
+          <button type="button" class="chip" id="demoEstate">نموذج تركة</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="estateTotal">إجمالي قيمة التركة (مبلغ رقمي)</label>
+            <input type="number" id="estateTotal" placeholder="مثال: 12000000" />
+          </div>
+          <div class="field">
+            <label for="estateDebts">الديون والحقوق المتعلقة بالتركة</label>
+            <input type="number" id="estateDebts" placeholder="مثال: 500000" value="0" />
+          </div>
+          <div class="field">
+            <label for="estateWill">الوصية المشروعة (في حدود الثلث لغير وارث)</label>
+            <input type="number" id="estateWill" placeholder="مثال: 0" value="0" />
+          </div>
+          <div class="field">
+            <label for="spouseType">الزوج / الزوجة</label>
+            <select id="spouseType">
+              <option value="لا يوجد">لا يوجد</option>
+              <option value="زوج">زوج (على قيد الحياة)</option>
+              <option value="زوجة واحدة">زوجة واحدة</option>
+              <option value="زوجتان">زوجتان</option>
+              <option value="ثلاث زوجات">ثلاث زوجات</option>
+              <option value="أربع زوجات">أربع زوجات</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fatherCount">الأب</label>
+            <select id="fatherCount">
+              <option value="0">غير موجود / متوفى</option>
+              <option value="1">موجود</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="motherCount">الأم</label>
+            <select id="motherCount">
+              <option value="0">غير موجودة / متوفاة</option>
+              <option value="1">موجودة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sonsCount">عدد الأبناء (الذكور)</label>
+            <input type="number" id="sonsCount" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="daughtersCount">عدد البنات (الإناث)</label>
+            <input type="number" id="daughtersCount" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="brothersCount">عدد الإخوة الأشقاء / لأب</label>
+            <input type="number" id="brothersCount" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="sistersCount">عدد الأخوات الشقيقات / لأب</label>
+            <input type="number" id="sistersCount" min="0" value="0" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label for="estateNotes">ملاحظات إضافية (أعيان التركة، قُصّر، أو شروط القسمة الرضائية)</label>
+          <textarea id="estateNotes" style="min-height:95px;" placeholder="مثال: تشمل التركة أرضاً زراعية ومنزلاً، ويوجد قُصّر بين الورثة..."></textarea>
+        </div>
+
+        <button type="button" class="btn-main" id="calcEstateBtn">حساب الأنصبة وصياغة محضر القسمة الرضائية</button>
+        <div class="status" id="estateStatus">جاهز لحساب المواريث وتوليد محضر القسمة.</div>
+
+        <div class="result-box" id="estateResult">
+          <p style="color:var(--muted);font-size:0.88rem;text-align:center;">
+            سيظهر هنا صافي التركة بعد الحقوق، أنصبة كل وارث، ومسوّدة محضر القسمة الرضائية.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <p class="note">
+      تنويه: أداة مساعدة للفحص الأولي والصياغة؛ يُرجى مراجعة المختصين الشرعيين والقانونيين والمحاكم المختصة في المسائل التنفيذية والقُصّر.
+    </p>
+  </div>
+
+  <script>
+    // تسجيل Service Worker بسيط لدعم PWA عند الاستضافة على HTTPS
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      const swCode = `
+        self.addEventListener('install', e => self.skipWaiting());
+        self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+        self.addEventListener('fetch', e => {});
+      `;
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      const swUrl = URL.createObjectURL(blob);
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    }
+
+    const CONTRACT_PROMPT = `
+أنت مستشار شرعي وقانوني خبير في تدقيق عقود البيع والإيجار وفق أحكام الفقه الإسلامي والمبادئ القانونية.
+أعد النتيجة بصيغة JSON صالحة فقط بالهيكل التالي:
+{
+  "safetyScore": رقم صحيح من 0 إلى 100,
+  "summary": "ملخص مختصر",
+  "validClauses": ["بنود سليمة"],
+  "warnings": ["تنبيهات وثغرات"],
+  "violations": ["مخالفات شرعية أو قانونية مع السبب"],
+  "suggestedDraft": "صياغة بديلة محكمة"
+}
+`;
+
+    const ESTATE_PROMPT = `
+أنت خبير في الفرائض والمواريث وصياغة محاضر القسمة الرضائية وفق أحكام الشريعة الإسلامية وقانون الأحوال الشخصية.
+احسب صافي التركة بعد الديون والوصية المشروعة (في حدود الثلث لغير وارث)، وبيّن الحجب والفروض والتعصيب بدقة، ثم صغ محضر قسمة رضائية واضحاً ومنظماً.
+أعد النتيجة بصيغة JSON صالحة فقط بالهيكل التالي:
+{
+  "netEstate": "قيمة صافي التركة القابلة للقسمة بعد الديون والوصية",
+  "sharesSummary": ["قائمة بنصيب كل وارث ونسبته/كسوره وقيمته المالية وسبب الاستحقاق أو الحجب"],
+  "legalNotes": ["تنبيهات شرعية وقانونية مهمة مثل القُصّر أو الوصية أو التقييم بالتراضي"],
+  "amicableAgreementDraft": "مسودة محضر قسمة رضائية متكاملة وجاهزة للتعديل والتوقيع"
+}
+`;
+
+    const apiKeyInput = document.getElementById('apiKey');
+    const saveKeyBtn = document.getElementById('saveKey');
+    const keyStatus = document.getElementById('keyStatus');
+
+    const savedKey = localStorage.getItem('meezan_key');
+    if (savedKey) apiKeyInput.value = savedKey;
+
+    saveKeyBtn.addEventListener('click', () => {
+      const k = apiKeyInput.value.trim();
+      if (!k) {
+        localStorage.removeItem('meezan_key');
+        keyStatus.textContent = 'تم حذف المفتاح المحفوظ.';
+        return;
+      }
+      localStorage.setItem('meezan_key', k);
+      keyStatus.textContent = 'تم حفظ المفتاح على هاتفك بنجاح.';
+    });
+
+    // تبديل التبويبات
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // نماذج جاهزة للعقود
+    document.getElementById('demoRent').addEventListener('click', () => {
+      document.getElementById('contractText').value =
+        'عقد إيجار محل تجاري بين المؤجر سالم علي والمستأجر فهد حسن لمدة سنة بإيجار سنوي 900,000 ريال يدفع مقدماً، ويحق للمؤجر إخراج المستأجر متى شاء دون إشعار، وتُفرض غرامة تأخير 10%، ولا يضمن المؤجر العيوب.';
+    });
+
+    document.getElementById('demoSale').addEventListener('click', () => {
+      document.getElementById('contractText').value =
+        'عقد بيع سيارة بين البائع عمر صالح والمشتري كريم أحمد بمبلغ 3,200,000 ريال يُدفع نصفه الآن والباقي على أقساط، مع بيان رقم الهيكل والموديل، ويلتزم البائع بتسليم السيارة خالية من الموانع القانونية.';
+    });
+
+    // نموذج جاهز للتركة
+    document.getElementById('demoEstate').addEventListener('click', () => {
+      document.getElementById('estateTotal').value = '15000000';
+      document.getElementById('estateDebts').value = '1000000';
+      document.getElementById('estateWill').value = '0';
+      document.getElementById('spouseType').value = 'زوجة واحدة';
+      document.getElementById('fatherCount').value = '0';
+      document.getElementById('motherCount').value = '1';
+      document.getElementById('sonsCount').value = '2';
+      document.getElementById('daughtersCount').value = '1';
+      document.getElementById('brothersCount').value = '0';
+      document.getElementById('sistersCount').value = '0';
+      document.getElementById('estateNotes').value = 'تشمل التركة منزلاً وأرضاً، ويرغب الورثة في قسمة رضائية عادلة بتقييم الخبراء.';
+    });
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function listHtml(arr) {
+      if (!Array.isArray(arr) || !arr.length) return '<p style="font-size:0.86rem;color:var(--muted);">لا يوجد.</p>';
+      return `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    }
+
+    async function callGemini(systemPrompt, userPrompt) {
+      const apiKey = apiKeyInput.value.trim();
+      if (!apiKey) throw new Error('يرجى إدخال مفتاح Gemini API وحفظه أولاً.');
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          generationConfig: {
+            temperature: 0.2,
+            responseMimeType: 'application/json'
+          }
+        })
+      });
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err?.error?.message || `خطأ اتصال (${res.status})`);
+      }
+
+      const data = await res.json();
+      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const clean = raw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+      return JSON.parse(clean);
+    }
+
+    // فحص العقد
+    document.getElementById('checkContractBtn').addEventListener('click', async () => {
+      const txt = document.getElementById('contractText').value.trim();
+      const status = document.getElementById('contractStatus');
+      const box = document.getElementById('contractResult');
+      const btn = document.getElementById('checkContractBtn');
+
+      if (!txt) {
+        box.innerHTML = `<div class="box b-err">يرجى إدخال نص العقد أولاً.</div>`;
+        return;
+      }
+
+      btn.disabled = true;
+      status.textContent = 'جاري تحليل العقد...';
+      box.innerHTML = '<p style="text-align:center;font-size:0.88rem;">جاري إعداد التقرير...</p>';
+
+      try {
+        const r = await callGemini(CONTRACT_PROMPT, `افحص العقد التالي:\n${txt}`);
+        const score = Math.max(0, Math.min(100, Math.round(Number(r.safetyScore) || 0)));
+        box.innerHTML = `
+          <div class="box b-score">
+            <div>
+              <h4>نسبة سلامة العقد</h4>
+              <p style="font-size:0.86rem;">${esc(r.summary)}</p>
+            </div>
+            <div class="score-badge">${score}%</div>
+          </div>
+          <div class="box b-ok"><h4>🟢 البنود السليمة</h4>${listHtml(r.validClauses)}</div>
+          <div class="box b-warn"><h4>🟡 تنبيهات وثغرات</h4>${listHtml(r.warnings)}</div>
+          <div class="box b-err"><h4>🔴 مخالفات شرعية أو قانونية</h4>${listHtml(r.violations)}</div>
+          <div class="box b-draft"><h4>✍️ الصياغة البديلة المقترحة</h4>${esc(r.suggestedDraft)}</div>
+        `;
+        status.textContent = 'اكتمل فحص العقد.';
+      } catch (e) {
+        box.innerHTML = `<div class="box b-err"><strong>تنبيه:</strong> ${esc(e.message)}</div>`;
+        status.textContent = 'حدث خطأ أثناء الفحص.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // حساب المواريث ومحضر القسمة
+    document.getElementById('calcEstateBtn').addEventListener('click', async () => {
+      const status = document.getElementById('estateStatus');
+      const box = document.getElementById('estateResult');
+      const btn = document.getElementById('calcEstateBtn');
+
+      const payload = {
+        estateTotal: document.getElementById('estateTotal').value || '0',
+        estateDebts: document.getElementById('estateDebts').value || '0',
+        estateWill: document.getElementById('estateWill').value || '0',
+        spouseType: document.getElementById('spouseType').value,
+        father: document.getElementById('fatherCount').value,
+        mother: document.getElementById('motherCount').value,
+        sons: document.getElementById('sonsCount').value || '0',
+        daughters: document.getElementById('daughtersCount').value || '0',
+        brothers: document.getElementById('brothersCount').value || '0',
+        sisters: document.getElementById('sistersCount').value || '0',
+        notes: document.getElementById('estateNotes').value.trim()
+      };
+
+      if (Number(payload.estateTotal) <= 0) {
+        box.innerHTML = `<div class="box b-err">يرجى إدخال قيمة صحيحة لإجمالي التركة.</div>`;
+        return;
+      }
+
+      btn.disabled = true;
+      status.textContent = 'جاري حساب الأنصبة وصياغة المحضر...';
+      box.innerHTML = '<p style="text-align:center;font-size:0.88rem;">جاري الحساب الشرعي وتوليد المحضر...</p>';
+
+      try {
+        const r = await callGemini(ESTATE_PROMPT, `بيانات التركة والورثة:\n${JSON.stringify(payload, null, 2)}`);
+        box.innerHTML = `
+          <div class="box b-score">
+            <div>
+              <h4>صافي التركة القابلة للقسمة</h4>
+              <p style="font-size:0.86rem;">بعد استيفاء الديون والوصية المشروعة</p>
+            </div>
+            <div class="score-badge">${esc(r.netEstate)}</div>
+          </div>
+          <div class="box b-ok"><h4>⚖️ الأنصبة الشرعية للورثة</h4>${listHtml(r.sharesSummary)}</div>
+          <div class="box b-warn"><h4>📌 ضوابط وملاحظات شرعية وقانونية</h4>${listHtml(r.legalNotes)}</div>
+          <div class="box b-draft"><h4>📄 مسودة محضر القسمة الرضائية</h4>${esc(r.amicableAgreementDraft)}</div>
+        `;
+        status.textContent = 'اكتمل الحساب وصياغة المحضر.';
+      } catch (e) {
+        box.innerHTML = `<div class="box b-err"><strong>تنبيه:</strong> ${esc(e.message)}</div>`;
+        status.textContent = 'حدث خطأ أثناء الحساب.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
